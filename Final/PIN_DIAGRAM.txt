@@ -1,0 +1,55 @@
+SEEDBOX FINAL FIRMWARE - PIN DIAGRAM
+Source: src/config/Pins.h, src/tasks/ArmTask.cpp
+
+Board: ESP32 DevKit (esp32doit-devkit-v1)
+Arm count: 6
+
+PCA9685 CONNECTION (SERVO DRIVER)
+- I2C SDA: GPIO 21
+- I2C SCL: GPIO 22
+- PCA9685 I2C address: 0x40
+- Servo update frequency: 50 Hz
+
+ARM-WISE MAPPING
+Arm 0
+- IR sensor pin: GPIO 32
+- Relay pin: GPIO 16
+- PCA9685 ISO servo channel: CH0
+- PCA9685 DROP servo channel: CH1
+
+Arm 1
+- IR sensor pin: GPIO 33
+- Relay pin: GPIO 5
+- PCA9685 ISO servo channel: CH2
+- PCA9685 DROP servo channel: CH3
+
+Arm 2
+- IR sensor pin: GPIO 34
+- Relay pin: GPIO 18
+- PCA9685 ISO servo channel: CH4
+- PCA9685 DROP servo channel: CH5
+
+Arm 3
+- IR sensor pin: GPIO 35
+- Relay pin: GPIO 19
+- PCA9685 ISO servo channel: CH6
+- PCA9685 DROP servo channel: CH7
+
+Arm 4
+- IR sensor pin: GPIO 26
+- Relay pin: GPIO 23
+- PCA9685 ISO servo channel: CH8
+- PCA9685 DROP servo channel: CH9
+
+Arm 5
+- IR sensor pin: GPIO 27
+- Relay pin: GPIO 25
+- PCA9685 ISO servo channel: CH10
+- PCA9685 DROP servo channel: CH11
+
+NOTES
+- IR read mode is analog (12-bit ADC), expected range 0..4095.
+- Current code uses threshold default 2500 for jam detection.
+- Relay output logic in code is active HIGH:
+  ON  = GPIO HIGH
+  OFF = GPIO LOW
